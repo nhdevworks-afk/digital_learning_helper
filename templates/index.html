@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Digital Learning Helper</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <header>
+    <h1>Digital Learning Helper</h1>
+    <nav class="needs-document" hidden>
+      <a href="#summary">Summary</a>
+      <a href="#helper">Ask the Helper</a>
+      <a href="#quiz">Quiz Me</a>
+    </nav>
+  </header>
+
+  <main>
+    <section id="upload">
+      <div id="intro">
+        <h2>Upload a PDF to study</h2>
+        <p>Lecture notes, slides, a textbook chapter, or an article. You'll get a summary, then you can ask questions and take a quiz.</p>
+      </div>
+      <p class="needs-document" hidden>Studying <strong id="filename"></strong></p>
+      <form id="upload-form" data-max-mb="{{ max_mb }}">
+        <label for="pdf">PDF file (up to {{ max_mb }} MB)</label>
+        <div class="row">
+          <input type="file" id="pdf" name="pdf" accept=".pdf,application/pdf" required>
+          <button>Upload and summarize</button>
+        </div>
+        <p class="error" role="alert" hidden></p>
+        <p class="hint needs-document" hidden>A new PDF replaces this summary, chat, and quiz.</p>
+      </form>
+    </section>
+
+    <section id="summary" class="prose needs-document" hidden></section>
+
+    <section id="helper" class="needs-document" hidden>
+      <h2>Ask the Helper</h2>
+      <p>Answers come only from your document.</p>
+      <div id="messages"></div>
+      <form id="ask-form">
+        <label for="question">Your question</label>
+        <div class="row">
+          <input type="text" id="question" maxlength="2000" autocomplete="off" required>
+          <button>Ask</button>
+        </div>
+        <p class="error" role="alert" hidden></p>
+      </form>
+    </section>
+
+    <section id="quiz" class="needs-document" hidden>
+      <h2>Quiz Me</h2>
+      <p id="quiz-intro">Five multiple-choice questions from your document.</p>
+      <div id="questions"></div>
+      <form id="quiz-form">
+        <button>Quiz me</button>
+        <p class="error" role="alert" hidden></p>
+      </form>
+    </section>
+  </main>
+  <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
